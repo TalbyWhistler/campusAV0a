@@ -29,6 +29,15 @@ async function initDB()
         description TEXT
         )
         `);
+    await db.run(`
+        INSERT INTO equipment(name,inOrOutStatus,description) values(?,?,?)
+        `,["Telescope","In","For seeing things far away"]);
+    await db.run(`
+        INSERT INTO equipment(name,inOrOutStatus,description) values(?,?,?)
+        `,["Microscope","In","For seeing things close up"]);
+    await db.run(`
+        INSERT INTO equipment(name,inOrOutStatus,description) values(?,?,?)
+        `,["Stethescope","In","For seeing things of the heart"]);
     
         // REQUEST table 
     await db.exec(`
@@ -49,6 +58,11 @@ async function initDB()
         )
         `);
     
+
+    await db.run(`INSERT INTO REQUEST(requesterName,requestedEqId,requestStartDate,requestEndDate,event) values(?,?,?,?,?)`,[
+        "Johnny Five",1,"2026-12-01","2026-12-02","party"]);
+    
+
         // BOOKING table 
     await db.exec(`
         DROP TABLE IF EXISTS booking`);
