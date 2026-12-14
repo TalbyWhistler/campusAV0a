@@ -54,11 +54,12 @@ export function RequestTrackerForm()
                 <div >
                     <p>Request #{request.reqId}</p>
                     <p>Requester: {request.requesterName}</p>
+                    <p>Equipment: {request.equipmentName}</p>
                     <p>Event: {request.event}</p>
                     <p>Start: {request.requestStartDate}</p>
                     <p>End: {request.requestEndDate}</p>
-                    <p>Picked-up:{request.pickedUp}</p>
-                    <p>Returned:{request.returned}</p>
+                    <p>Picked-up:{request.pickedUp?"Yes":"No"}</p>
+                    <p>Returned:{request.returned?"Yes":"No"}</p>
                     <p>Status:{request.status}</p>
                     <p>Notes:{request.notes}</p>
                 </div>

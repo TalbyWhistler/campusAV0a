@@ -46,7 +46,7 @@ async function initDB()
         CREATE TABLE IF NOT EXISTS request (
         reqId INTEGER PRIMARY KEY AUTOINCREMENT,
         requesterName TEXT,
-        requestedEqId INTEGER,
+        equipmentName TEXT,
         requestStartDate DATE,
         requestEndDate DATE,
         event TEXT,
@@ -59,8 +59,8 @@ async function initDB()
         `);
     
 
-    await db.run(`INSERT INTO REQUEST(requesterName,requestedEqId,requestStartDate,requestEndDate,event) values(?,?,?,?,?)`,[
-        "Johnny Five",1,"2026-12-01","2026-12-02","party"]);
+    await db.run(`INSERT INTO REQUEST(requesterName,equipmentName,requestStartDate,requestEndDate,event,pickedUp,returned) values(?,?,?,?,?,?,?)`,[
+        "Johnny Five","Telescope","2026-12-01","2026-12-02","party",false,false]);
     
 
         // BOOKING table 
@@ -99,7 +99,37 @@ async function initDB()
         INSERT INTO apiToggle(apiSetting) VALUES(false)
         `);
         
-        
+     await db.exec(`
+      DROP TABLE IF EXISTS users
+  `);
+
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE,
+      password TEXT,
+      displayName TEXT,
+      memberSince TEXT,
+      accessLevel TEXT
+    )
+  `);
+
+  // Create a test user with test@example.com and password123
+  const hash = await bcrypt.hash("password123", 10);
+  await db.run(
+    "INSERT INTO users (email, password, displayName, memberSince, accessLevel) VALUES (?, ?, ?, ?, ?)",
+    ["test@example.com", hash, "Test User", new Date().toISOString(), "member"]
+  );
+  console.log("User created: test@example.com / password123");
+
+  // Create a second test user with the "admin" access level, so role-based
+  // access can actually be tested
+  const adminHash = await bcrypt.hash("adminpass", 10);
+  await db.run(
+    "INSERT INTO users (email, password, displayName, memberSince, accessLevel) VALUES (?, ?, ?, ?, ?)",
+    ["admin@example.com", adminHash, "Site Admin", new Date().toISOString(), "admin"]
+  );
+  console.log("User created: admin@example.com / adminpass");
 }
 
 initDB();

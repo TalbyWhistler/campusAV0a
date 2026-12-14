@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import style  from "./layout.module.css";
+
+
+import SessionWrapper from "./SessionWrapper";
 
 import NavBar from "./navbar.tsx";
 
@@ -24,11 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <header>
-          <h2>Equipment Sign-Out Utility</h2>
-          <NavBar/>
+          <h2 className={style.mainTitle}>Equipment Sign-Out Utility</h2>
+            <p>Stephen Tatone 000748591</p>
           </header>
         <main>
+          <SessionWrapper>
+              <NavBar/>
           {children}
+          </SessionWrapper>
         </main>
         <footer>
           </footer>
